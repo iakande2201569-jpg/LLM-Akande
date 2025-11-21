@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Q&A System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 LLM Q&A System</h1>
+            <p>Powered by Flask & Google Gemini</p>
+        </header>
+
+        <section class="input-section">
+            <form method="POST" action="/">
+                <label for="question">Enter your question:</label>
+                <textarea 
+                    id="question" 
+                    name="question" 
+                    rows="3" 
+                    placeholder="Example: What is the capital of Nigeria?" 
+                    required>{{ original_question if original_question else '' }}</textarea>
+                <button type="submit">Ask AI</button>
+            </form>
+        </section>
+
+        {% if original_question %}
+        <section class="results-section">
+            <div class="debug-info">
+                <h3>🔍 Preprocessing Details</h3>
+                <p><strong>Original:</strong> {{ original_question }}</p>
+                <p><strong>Processed (Cleaned):</strong> {{ processed_question }}</p>
+                <p><strong>Tokens:</strong> <span class="token-list">{{ tokens }}</span></p>
+            </div>
+
+            <div class="answer-box">
+                <h3>✨ AI Answer:</h3>
+                <div class="response-content">
+                    <!-- Using | safe to render markdown/html if returned by LLM, 
+                         though typically text is safe. Remove | safe if paranoid about XSS -->
+                    {{ answer | replace('\n', '<br>') | safe }}
+                </div>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>
